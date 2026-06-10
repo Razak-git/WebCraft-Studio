@@ -1,0 +1,161 @@
+/* ═══════════════════════════════════════════════════
+   WEBCRAFT STUDIO — responsive.css
+   Media queries & adaptations viewport
+═══════════════════════════════════════════════════ */
+
+/* ── LARGE SCREENS (1400px+) ── */
+@media (min-width: 1400px) {
+  :root { --sidebar-width: 320px; }
+  .preview-viewport[data-viewport="desktop"] { max-width: 1380px; }
+}
+
+/* ── MEDIUM SCREENS (1024px – 1199px) ── */
+@media (max-width: 1199px) {
+  :root { --sidebar-width: 272px; }
+
+  .topbar__project span { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preview-url-bar { min-width: 200px; }
+}
+
+/* ── TABLET LANDSCAPE (768px – 1023px) ── */
+@media (max-width: 1023px) {
+  :root { --sidebar-width: 260px; }
+
+  /* Topbar compact */
+  .topbar__brand { display: none; }
+  .topbar__divider { display: none; }
+  .topbar__project { display: none; }
+
+  .btn-secondary span,
+  .btn-primary span { display: none; }
+
+  /* Viewport controls masqués sur tablette */
+  .viewport-controls { display: none; }
+
+  /* Sidebar en overlay sur petits écrans */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--topbar-height);
+    bottom: 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* Overlay sombre derrière sidebar */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: var(--topbar-height);
+    background: var(--bg-overlay);
+    z-index: 40;
+  }
+  .sidebar-overlay.visible { display: block; }
+
+  /* Bouton hamburger affiché */
+  .btn-hamburger { display: flex !important; }
+
+  /* Preview prend tout l'espace */
+  .preview-zone { width: 100%; }
+
+  .preview-viewport[data-viewport="desktop"] {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ── TABLET PORTRAIT (600px – 767px) ── */
+@media (max-width: 767px) {
+  :root { --topbar-height: 52px; }
+
+  .topbar { padding: 0 var(--space-4); }
+
+  .btn-preview-export { display: none; }
+
+  .preview-url-bar {
+    min-width: 160px;
+    max-width: 200px;
+  }
+
+  .preview-viewport-container { padding: var(--space-4); }
+
+  .modal {
+    max-width: 100%;
+    margin: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .export-options { flex-direction: column; }
+
+  .toast-container {
+    bottom: var(--space-4);
+    right: var(--space-4);
+    left: var(--space-4);
+  }
+
+  .toast { max-width: 100%; }
+}
+
+/* ── MOBILE (< 480px) ── */
+@media (max-width: 479px) {
+  :root { --topbar-height: 48px; }
+
+  .topbar__left { gap: var(--space-2); }
+  .topbar__right { gap: var(--space-2); }
+
+  .btn-primary { padding: 7px 12px; }
+
+  .preview-viewport-container { padding: var(--space-3); }
+
+  .preview-toolbar { padding: var(--space-2) var(--space-3); }
+  .preview-url-bar { min-width: 140px; }
+  .preview-info { display: none; }
+
+  .ai-generating {
+    bottom: var(--space-3);
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .splash__progress { animation: none; width: 100%; }
+  .ai-generating__dots span { animation: none; }
+}
+
+/* ── HIGH CONTRAST ── */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #64748b;
+    --text-tertiary: #64748b;
+  }
+}
+
+/* ── PRINT ── */
+@media print {
+  .topbar, .sidebar, .preview-toolbar, .ai-generating { display: none !important; }
+  .preview-zone { padding: 0; }
+  #preview-frame { height: 100vh; }
+}

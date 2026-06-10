@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCraft Studio — Créateur de sites visuels</title>
+  <meta name="description" content="Construisez votre site professionnel en quelques clics. Aucun code requis." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- JSZip pour export ZIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-theme="light">
+
+  <!-- ═══════════════════════════════════════════
+       SPLASH SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="splash-screen" class="splash">
+    <div class="splash__inner">
+      <div class="splash__logo">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="12" fill="url(#grad1)"/>
+          <path d="M10 28L18 12L26 24L30 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="18" r="2.5" fill="white"/>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>WebCraft Studio</span>
+      </div>
+      <div class="splash__bar">
+        <div class="splash__progress"></div>
+      </div>
+      <p class="splash__label">Initialisation de l'éditeur…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TOPBAR
+  ═══════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="topbar__logo">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="12" fill="url(#grad2)"/>
+          <path d="M10 28L18 12L26 24L30 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="18" r="2.5" fill="white"/>
+          <defs>
+            <linearGradient id="grad2" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="topbar__brand">WebCraft <strong>Studio</strong></span>
+      </div>
+      <div class="topbar__divider"></div>
+      <div class="topbar__project">
+        <span id="project-name-display">Mon Projet</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+    </div>
+
+    <div class="topbar__center">
+      <!-- Contrôles de viewport -->
+      <div class="viewport-controls">
+        <button class="viewport-btn active" data-viewport="desktop" title="Desktop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </button>
+        <button class="viewport-btn" data-viewport="tablet" title="Tablette">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </button>
+        <button class="viewport-btn" data-viewport="mobile" title="Mobile">
+          <svg width="14" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <!-- Bouton thème -->
+      <button class="btn-icon" id="theme-toggle" title="Changer le thème">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <!-- Bouton export -->
+      <button class="btn-secondary" id="btn-preview-export">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Aperçu
+      </button>
+      <button class="btn-primary" id="btn-export">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exporter
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN LAYOUT
+  ═══════════════════════════════════════════ -->
+  <main class="editor-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Onglets sidebar -->
+      <div class="sidebar__tabs">
+        <button class="sidebar__tab active" data-tab="templates">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Modèles
+        </button>
+        <button class="sidebar__tab" data-tab="design">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 20v-8.5"/></svg>
+          Design
+        </button>
+        <button class="sidebar__tab" data-tab="content">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+          Contenu
+        </button>
+      </div>
+
+      <!-- ── TAB : MODÈLES ── -->
+      <div class="sidebar__panel active" id="tab-templates">
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Choisir un modèle</h3>
+          <div class="template-grid" id="template-grid">
+            <!-- Généré dynamiquement par app.js -->
+          </div>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Sections actives</h3>
+          <div class="sections-list" id="sections-list">
+            <!-- Généré dynamiquement -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB : DESIGN ── -->
+      <div class="sidebar__panel" id="tab-design">
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Couleurs</h3>
+
+          <div class="control-group">
+            <label class="control-label">Couleur principale</label>
+            <div class="color-input-wrap">
+              <input type="color" id="color-primary" value="#6366f1" class="color-picker" />
+              <span class="color-hex" id="hex-primary">#6366f1</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Couleur secondaire</label>
+            <div class="color-input-wrap">
+              <input type="color" id="color-secondary" value="#8b5cf6" class="color-picker" />
+              <span class="color-hex" id="hex-secondary">#8b5cf6</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Couleur d'accentuation</label>
+            <div class="color-input-wrap">
+              <input type="color" id="color-accent" value="#f59e0b" class="color-picker" />
+              <span class="color-hex" id="hex-accent">#f59e0b</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Typographie</h3>
+          <div class="control-group">
+            <label class="control-label">Police de caractères</label>
+            <select class="select-input" id="font-select">
+              <option value="Inter">Inter (moderne)</option>
+              <option value="Poppins">Poppins (arrondi)</option>
+              <option value="Playfair Display">Playfair Display (élégant)</option>
+              <option value="Montserrat">Montserrat (commercial)</option>
+              <option value="Raleway">Raleway (créatif)</option>
+              <option value="DM Sans">DM Sans (minimal)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Taille de base</label>
+            <div class="range-wrap">
+              <input type="range" id="font-size" min="14" max="20" value="16" class="range-input" />
+              <span class="range-value" id="font-size-val">16px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Style des sections</h3>
+          <div class="control-group">
+            <label class="control-label">Bordures arrondies</label>
+            <div class="range-wrap">
+              <input type="range" id="border-radius" min="0" max="24" value="12" class="range-input" />
+              <span class="range-value" id="border-radius-val">12px</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Style de bouton</label>
+            <div class="btn-style-selector">
+              <button class="style-opt active" data-style="filled">Plein</button>
+              <button class="style-opt" data-style="outline">Contour</button>
+              <button class="style-opt" data-style="pill">Pilule</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Animations</h3>
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <span>Animations d'entrée</span>
+              <label class="toggle">
+                <input type="checkbox" id="anim-scroll" checked />
+                <span class="toggle__slider"></span>
+              </label>
+            </label>
+            <label class="toggle-label">
+              <span>Effets de survol</span>
+              <label class="toggle">
+                <input type="checkbox" id="anim-hover" checked />
+                <span class="toggle__slider"></span>
+              </label>
+            </label>
+            <label class="toggle-label">
+              <span>Particules hero</span>
+              <label class="toggle">
+                <input type="checkbox" id="anim-particles" />
+                <span class="toggle__slider"></span>
+              </label>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB : CONTENU ── -->
+      <div class="sidebar__panel" id="tab-content">
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Identité</h3>
+
+          <div class="control-group">
+            <label class="control-label">Nom de l'entreprise</label>
+            <input type="text" id="company-name" class="text-input" placeholder="Ex: Bella Vista" value="Mon Entreprise" />
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Slogan</label>
+            <input type="text" id="company-slogan" class="text-input" placeholder="Ex: L'excellence à votre table" value="L'excellence à votre service" />
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Description courte</label>
+            <textarea id="company-desc" class="text-input textarea" rows="3" placeholder="Décrivez votre activité en quelques mots…">Nous offrons des services de qualité supérieure adaptés à vos besoins.</textarea>
+          </div>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Contact</h3>
+
+          <div class="control-group">
+            <label class="control-label">Email</label>
+            <input type="text" id="contact-email" class="text-input" placeholder="contact@example.com" value="contact@monentreprise.com" />
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Téléphone</label>
+            <input type="text" id="contact-phone" class="text-input" placeholder="+33 1 23 45 67 89" value="+33 1 23 45 67 89" />
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Adresse</label>
+            <input type="text" id="contact-address" class="text-input" placeholder="12 rue de la Paix, Paris" value="12 rue de la Paix, 75001 Paris" />
+          </div>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__label">Réseaux sociaux</h3>
+          <div class="control-group">
+            <label class="control-label">Instagram</label>
+            <input type="text" id="social-instagram" class="text-input" placeholder="@moncompte" value="@monentreprise" />
+          </div>
+          <div class="control-group">
+            <label class="control-label">LinkedIn</label>
+            <input type="text" id="social-linkedin" class="text-input" placeholder="linkedin.com/in/..." value="linkedin.com/company/monentreprise" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Pied sidebar -->
+      <div class="sidebar__footer">
+        <div class="ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>IA générative activée</span>
+        </div>
+        <div class="sidebar__version">v2.1.0</div>
+      </div>
+    </aside>
+
+    <!-- ── PREVIEW ZONE ── -->
+    <section class="preview-zone" id="preview-zone">
+
+      <!-- Toolbar de l'aperçu -->
+      <div class="preview-toolbar">
+        <div class="preview-toolbar__left">
+          <div class="preview-url-bar">
+            <div class="preview-url-bar__dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="preview-url-bar__url">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="preview-url">monentreprise.webcraft.io</span>
+            </div>
+          </div>
+        </div>
+        <div class="preview-toolbar__right">
+          <span class="preview-info" id="preview-info">Desktop — 1440px</span>
+          <button class="btn-icon btn-refresh" id="btn-refresh" title="Actualiser">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Conteneur viewport -->
+      <div class="preview-viewport-container" id="viewport-container">
+        <div class="preview-viewport" id="preview-viewport" data-viewport="desktop">
+          <iframe id="preview-frame" title="Aperçu du site généré" sandbox="allow-same-origin allow-scripts"></iframe>
+        </div>
+      </div>
+
+      <!-- Indicateur de génération IA -->
+      <div class="ai-generating" id="ai-generating">
+        <div class="ai-generating__dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span>Génération en cours…</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL EXPORT
+  ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="export-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <div class="modal__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div>
+          <h2 class="modal__title">Exporter votre site</h2>
+          <p class="modal__subtitle">Choisissez votre format d'export</p>
+        </div>
+        <button class="modal__close" id="modal-close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="export-options">
+          <div class="export-card" id="export-html">
+            <div class="export-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="export-card__content">
+              <h3>Fichier HTML</h3>
+              <p>Un seul fichier autonome, prêt à l'emploi. Idéal pour une preview rapide.</p>
+            </div>
+            <div class="export-card__badge">Simple</div>
+          </div>
+
+          <div class="export-card export-card--featured" id="export-zip">
+            <div class="export-card__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <div class="export-card__content">
+              <h3>Archive ZIP</h3>
+              <p>Pack complet : HTML + CSS + JS séparés. Prêt pour l'hébergement professionnel.</p>
+            </div>
+            <div class="export-card__badge export-card__badge--featured">Recommandé</div>
+          </div>
+        </div>
+
+        <div class="export-preview">
+          <h4>Contenu de l'export</h4>
+          <div class="file-tree">
+            <div class="file-tree__item file-tree__item--folder">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              mon-site/
+            </div>
+            <div class="file-tree__item file-tree__item--file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              index.html
+            </div>
+            <div class="file-tree__item file-tree__item--file" id="ft-css">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              style.css
+            </div>
+            <div class="file-tree__item file-tree__item--file" id="ft-js">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              script.js
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__footer">
+        <button class="btn-secondary" id="btn-cancel-export">Annuler</button>
+        <button class="btn-primary" id="btn-confirm-export">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TOAST NOTIFICATIONS
+  ═══════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/templates.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
